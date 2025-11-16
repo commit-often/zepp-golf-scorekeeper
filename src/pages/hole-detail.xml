@@ -1,0 +1,201 @@
+<page>
+  <div class="container">
+    <!-- Header: Hole Number and Par -->
+    <div class="header">
+      <text class="hole-number">Hole <text id="holeNum">1</text></text>
+      <text class="par-info">Par <text id="parValue">4</text></text>
+    </div>
+
+    <!-- Score Display -->
+    <div class="score-section">
+      <div class="score-item">
+        <text class="label">Swings</text>
+        <div class="input-group">
+          <button class="btn-adjust" onclick="decrementSwings">−</button>
+          <text class="score-value" id="swingValue">0</text>
+          <button class="btn-adjust" onclick="incrementSwings">+</button>
+        </div>
+      </div>
+
+      <div class="score-item">
+        <text class="label">Putts</text>
+        <div class="input-group">
+          <button class="btn-adjust" onclick="decrementPutts">−</button>
+          <text class="score-value" id="puttValue">0</text>
+          <button class="btn-adjust" onclick="incrementPutts">+</button>
+        </div>
+      </div>
+
+      <div class="score-item">
+        <text class="label">Total</text>
+        <text class="total-value" id="totalScore">0</text>
+      </div>
+    </div>
+
+    <!-- Accelerometer Status (Optional) -->
+    <div class="accel-section">
+      <text class="accel-label">Recent Motion: <text id="accelValue">0</text></text>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <button class="btn-nav" onclick="previousHole">
+        <text>← Back</text>
+      </button>
+      <button class="btn-nav" onclick="nextHole">
+        <text>Next →</text>
+      </button>
+    </div>
+
+    <!-- Finish Round -->
+    <div class="finish-section">
+      <button class="btn-finish" onclick="finishRound">
+        <text>Finish Round</text>
+      </button>
+    </div>
+  </div>
+</page>
+
+<style>
+  .container {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    color: #fff;
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .header {
+    width: 100%;
+    height: 60px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+  }
+
+  .hole-number {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4CAF50;
+  }
+
+  .par-info {
+    font-size: 18px;
+    color: #aaa;
+  }
+
+  .score-section {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .score-item {
+    width: 100%;
+    height: 80px;
+    background-color: #1a1a1a;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+  }
+
+  .label {
+    font-size: 14px;
+    color: #999;
+  }
+
+  .input-group {
+    width: 150px;
+    height: 40px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+  }
+
+  .btn-adjust {
+    width: 40px;
+    height: 40px;
+    background-color: #4CAF50;
+    color: #000;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .score-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    width: 50px;
+    text-align: center;
+  }
+
+  .total-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #4CAF50;
+  }
+
+  .accel-section {
+    width: 100%;
+    height: 40px;
+    background-color: #1a1a1a;
+    padding: 5px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+
+  .accel-label {
+    font-size: 12px;
+    color: #666;
+  }
+
+  .nav-buttons {
+    width: 100%;
+    height: 50px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .btn-nav {
+    width: 45%;
+    height: 50px;
+    background-color: #2a2a2a;
+    color: #fff;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .finish-section {
+    width: 100%;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-finish {
+    width: 100%;
+    height: 50px;
+    background-color: #FF6B6B;
+    color: #fff;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+</style>

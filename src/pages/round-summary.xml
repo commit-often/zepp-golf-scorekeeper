@@ -1,0 +1,207 @@
+<page>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <text class="title">Round Summary</text>
+      <text class="course-name" id="courseName">My Course</text>
+    </div>
+
+    <!-- Scorecard -->
+    <scroll-view class="scorecard">
+      <!-- Front 9 -->
+      <div class="nine-section">
+        <div class="nine-header">
+          <text class="nine-title">Front 9</text>
+          <text class="nine-total" id="front9Total">0</text>
+        </div>
+        <div class="holes-grid" id="front9Holes">
+          <!-- Holes 1-9 will be populated here -->
+        </div>
+      </div>
+
+      <!-- Back 9 -->
+      <div class="nine-section">
+        <div class="nine-header">
+          <text class="nine-title">Back 9</text>
+          <text class="nine-total" id="back9Total">0</text>
+        </div>
+        <div class="holes-grid" id="back9Holes">
+          <!-- Holes 10-18 will be populated here -->
+        </div>
+      </div>
+
+      <!-- Grand Total -->
+      <div class="grand-total-section">
+        <text class="grand-total-label">Total Score</text>
+        <text class="grand-total-value" id="grandTotal">0</text>
+        <text class="score-against-par" id="scoreVsPar">+0</text>
+      </div>
+    </scroll-view>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button class="btn btn-save" onclick="saveRound">
+        <text>Save & Exit</text>
+      </button>
+      <button class="btn btn-discard" onclick="discardRound">
+        <text>Discard</text>
+      </button>
+    </div>
+  </div>
+</page>
+
+<style>
+  .container {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    color: #fff;
+    flex-direction: column;
+  }
+
+  .header {
+    width: 100%;
+    height: 80px;
+    background-color: #1a1a1a;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid #2a2a2a;
+    padding-top: 10px;
+  }
+
+  .title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4CAF50;
+  }
+
+  .course-name {
+    font-size: 12px;
+    color: #999;
+    margin-top: 5px;
+  }
+
+  .scorecard {
+    flex: 1;
+    width: 100%;
+    padding: 10px;
+  }
+
+  .nine-section {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .nine-header {
+    width: 100%;
+    height: 40px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1a1a1a;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .nine-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #4CAF50;
+  }
+
+  .nine-total {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .holes-grid {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+
+  .hole-card {
+    width: 48%;
+    height: 60px;
+    background-color: #1a1a1a;
+    margin: 4px 1%;
+    padding: 8px;
+    border-radius: 4px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hole-number {
+    font-size: 12px;
+    color: #999;
+  }
+
+  .hole-score {
+    font-size: 20px;
+    font-weight: bold;
+    color: #4CAF50;
+  }
+
+  .grand-total-section {
+    width: 100%;
+    height: 100px;
+    background-color: #1a1a1a;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin: 15px 0;
+  }
+
+  .grand-total-label {
+    font-size: 14px;
+    color: #999;
+  }
+
+  .grand-total-value {
+    font-size: 40px;
+    font-weight: bold;
+    color: #4CAF50;
+  }
+
+  .score-against-par {
+    font-size: 16px;
+    color: #FF9800;
+  }
+
+  .actions {
+    width: 100%;
+    height: 80px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10px;
+    border-top: 2px solid #2a2a2a;
+  }
+
+  .btn {
+    width: 100%;
+    height: 35px;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  .btn-save {
+    background-color: #4CAF50;
+    color: #000;
+  }
+
+  .btn-discard {
+    background-color: #FF6B6B;
+    color: #fff;
+  }
+</style>

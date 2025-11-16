@@ -1,0 +1,15 @@
+{
+  "appId": "com.zepp.golf-scorekeeper",
+  "appName": "Golf Score Keeper",
+  "appVersion": "1.0.0",
+  "pages": [
+    "pages/home",
+    "pages/course-select",
+    "pages/hole-detail",
+    "pages/round-summary"
+  ],
+  "window": {
+    "statusBarColor": "#000000",
+    "backgroundColor": "#000000"
+  }
+}

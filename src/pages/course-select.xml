@@ -1,0 +1,157 @@
+<page>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <text class="title">Select Course</text>
+      <text class="subtitle">Choose a course to play</text>
+    </div>
+
+    <!-- GPS Section -->
+    <div class="gps-section" id="gpsSection">
+      <button class="btn btn-gps" onclick="requestLocation" id="gpsButton">
+        <text id="gpsButtonText">📍 Find Nearby Courses</text>
+      </button>
+      <text class="gps-status" id="gpsStatus"></text>
+    </div>
+
+    <!-- Show Nearby / All Courses Toggle -->
+    <div class="filter-section" id="filterSection">
+      <text class="filter-label" id="filterLabel">All Courses</text>
+    </div>
+
+    <!-- Courses List -->
+    <scroll-view class="courses-list">
+      <list id="coursesList" class="list">
+        <!-- Will be populated dynamically -->
+      </list>
+    </scroll-view>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState">
+      <text class="empty-text">No courses available</text>
+    </div>
+  </div>
+</page>
+
+<style>
+  .container {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    color: #fff;
+    flex-direction: column;
+  }
+
+  .header {
+    width: 100%;
+    height: 70px;
+    background-color: #1a1a1a;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid #2a2a2a;
+  }
+
+  .title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #4CAF50;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: #999;
+    margin-top: 3px;
+  }
+
+  .gps-section {
+    width: 100%;
+    padding: 15px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-gps {
+    width: 90%;
+    height: 45px;
+    background-color: #2196F3;
+    color: #fff;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .gps-status {
+    font-size: 11px;
+    color: #999;
+    height: 15px;
+  }
+
+  .filter-section {
+    width: 100%;
+    padding: 10px 15px;
+    background-color: #1a1a1a;
+    margin: 10px 0;
+  }
+
+  .filter-label {
+    font-size: 12px;
+    color: #4CAF50;
+    font-weight: bold;
+  }
+
+  .courses-list {
+    flex: 1;
+    width: 100%;
+  }
+
+  .list {
+    width: 100%;
+  }
+
+  .course-item {
+    width: 100%;
+    height: 70px;
+    background-color: #1a1a1a;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 4px;
+    flex-direction: column;
+    justify-content: space-around;
+    border-left: 3px solid #4CAF50;
+  }
+
+  .course-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .course-details {
+    font-size: 11px;
+    color: #999;
+  }
+
+  .empty-state {
+    width: 100%;
+    height: 100px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .empty-text {
+    font-size: 14px;
+    color: #666;
+  }
+
+  .btn {
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+</style>
